@@ -50,6 +50,6 @@ install: $(APP)
 	cp -rv $(APP) $(APP_INSTALL_DIR)
 
 clean:
-	rm -rf $(OBJS) $(APP)
+	rm -f $(OBJS) $(APP)
 
 
