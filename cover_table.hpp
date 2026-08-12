@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <stdexcept>
 #include <vector>
 
 class CoverTable
@@ -8,6 +9,10 @@ class CoverTable
 public:
   CoverTable(int nrows, int ncols) : nrows(nrows), ncols(ncols)
   {
+    if (nrows < 0 || ncols < 0)
+    {
+      throw std::invalid_argument("CoverTable dimensions must be non-negative");
+    }
     rows.resize(nrows);
     cols.resize(ncols);
   }
