@@ -341,22 +341,12 @@ connect_parts(
   Vec2D<int> objects(max_count, Vec1D<int>(C, -1));
 
   int num_objects = 0;
-  for (int c = 0; c < C; c++)
+  for (int c = 0; c < C && num_objects < max_count; c++)
   {
-    if (num_objects >= max_count)
-    {
-      break;
-    }
-
     int count = counts[c];
 
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < count && num_objects < max_count; i++)
     {
-      if (num_objects >= max_count)
-      {
-        break;
-      }
-
       std::queue<std::pair<int, int>> q;
       bool new_object = false;
       q.push({c, i});
