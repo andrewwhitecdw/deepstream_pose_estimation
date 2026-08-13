@@ -253,11 +253,11 @@ paf_score_graph(void *paf_data, NvDsInferDims &paf_dims,
           // Edge cases for if the point is out of bounds, just skip them
           if (pt_i_int < 0)
             continue;
-          if (pt_i_int > H)
+          if (pt_i_int >= H)
             continue;
           if (pt_j_int < 0)
             continue;
-          if (pt_j_int > W)
+          if (pt_j_int >= W)
             continue;
 
           // Vector at integral point
