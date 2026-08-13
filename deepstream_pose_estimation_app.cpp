@@ -216,7 +216,6 @@ osd_sink_pad_buffer_probe(GstPad *pad, GstPadProbeInfo *info,
        l_frame = l_frame->next)
   {
     NvDsFrameMeta *frame_meta = (NvDsFrameMeta *)(l_frame->data);
-    int offset = 0;
     for (l_obj = frame_meta->obj_meta_list; l_obj != NULL; l_obj = l_obj->next)
     {
       obj_meta = (NvDsObjectMeta *)(l_obj->data);
@@ -227,8 +226,7 @@ osd_sink_pad_buffer_probe(GstPad *pad, GstPadProbeInfo *info,
     NvOSD_TextParams *txt_params = &display_meta->text_params[0];
     display_meta->num_labels = 1;
     txt_params->display_text = (char *)g_malloc0(MAX_DISPLAY_LEN);
-    offset = snprintf(txt_params->display_text, MAX_DISPLAY_LEN, "Frame Number =  %d", frame_number);
-    offset = snprintf(txt_params->display_text + offset, MAX_DISPLAY_LEN, "");
+    snprintf(txt_params->display_text, MAX_DISPLAY_LEN, "Frame Number =  %d", frame_number);
 
     txt_params->x_offset = 10;
     txt_params->y_offset = 12;
