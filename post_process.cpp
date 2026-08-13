@@ -200,6 +200,12 @@ paf_score_graph(void *paf_data, NvDsInferDims &paf_dims,
   int max_count = peaks[0].size();
   Vec3D<float> score_graph(K, Vec2D<float>(max_count, Vec1D<float>(max_count, 0)));
 
+  // Degenerate request: no integral samples to evaluate. Return an all-zero
+  // score graph instead of dividing by zero and producing NaN scores.
+  if (num_integral_samples <= 0) {
+    return score_graph;
+  }
+
   for (int k = 0; k < K; k++)
   {
     auto &score_graph_nk = score_graph[k];
