@@ -175,8 +175,16 @@ refine_peaks(Vec1D<int> &counts,
         }
       }
 
-      refined_peak[0] /= weight_sum;
-      refined_peak[1] /= weight_sum;
+      if (weight_sum != 0.0f)
+      {
+        refined_peak[0] /= weight_sum;
+        refined_peak[1] /= weight_sum;
+      }
+      else
+      {
+        refined_peak[0] = i;
+        refined_peak[1] = j;
+      }
       refined_peak[0] += 0.5;
       refined_peak[1] += 0.5;
       refined_peak[0] /= height;
