@@ -391,9 +391,8 @@ int main(int argc, char *argv[])
   filesink = gst_element_factory_make("filesink", "filesink");
   
   /* Set output file location */
-  char *output_path = argv[2];
-  strcat(output_path,"Pose_Estimation.mp4");
-  g_object_set(G_OBJECT(filesink), "location", output_path, NULL);
+  std::string output_path = std::string(argv[2]) + "Pose_Estimation.mp4";
+  g_object_set(G_OBJECT(filesink), "location", output_path.c_str(), NULL);
   
   nvvideoconvert = gst_element_factory_make("nvvideoconvert", "nvvideo-converter1");
   tee = gst_element_factory_make("tee", "TEE");
