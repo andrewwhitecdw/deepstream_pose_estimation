@@ -47,7 +47,7 @@ public:
     return cols[col] >= 0;
   }
 
-  inline bool isPair(int row, int col)
+  inline bool isPair(int row, int col) const
   {
     return rows[row] == col;
   }
@@ -76,7 +76,7 @@ public:
     }
   }
 
-  int numPairs()
+  int numPairs() const
   {
     int count = 0;
     for (int i = 0; i < nrows; i++)
@@ -89,7 +89,7 @@ public:
     return count;
   }
 
-  std::vector<std::pair<int, int>> pairs()
+  std::vector<std::pair<int, int>> pairs() const
   {
     std::vector<std::pair<int, int>> p(numPairs());
     int count = 0;
