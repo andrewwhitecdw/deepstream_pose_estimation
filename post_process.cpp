@@ -237,7 +237,6 @@ paf_score_graph(void *paf_data, NvDsInferDims &paf_dims,
         float uab_j = pab_j / pab_norm;
 
         float integral = 0.0;
-        float increment = 1.0f / num_integral_samples;
 
         for (int t = 0; t < num_integral_samples; t++)
         {
@@ -268,7 +267,6 @@ paf_score_graph(void *paf_data, NvDsInferDims &paf_dims,
           float dot = pt_paf_i * uab_i + pt_paf_j * uab_j;
           integral += dot;
 
-          progress += increment;
         }
 
         // Normalize the integral with respect to the number of samples
